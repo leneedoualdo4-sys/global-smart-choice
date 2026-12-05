@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Global Smart Choice — practical product guides, comparisons and shopping ideas for smarter decisions.">
+<meta name="theme-color" content="#10243a">
+<title>Global Smart Choice | Smarter Shopping Guides</title>
+<style>
+:root{--navy:#10243a;--blue:#2364aa;--ink:#172334;--muted:#657386;--paper:#f5f7fa;--line:#e3e8ef;--white:#fff;--gold:#e6b85c}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+a{color:inherit}.wrap{width:min(1120px,92%);margin:auto}
+header{background:var(--navy);color:#fff}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 0}
+.brand{font-size:1.22rem;font-weight:800;letter-spacing:.04em;text-decoration:none}.brand span{color:var(--gold)}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{font-size:.9rem;text-decoration:none;color:#e9eef5}
+.controls{display:flex;gap:8px;align-items:center}.controls select{border:1px solid #526579;border-radius:8px;background:#19344f;color:white;padding:8px}
+.hero{padding:70px 0 64px;background:linear-gradient(120deg,#10243a,#1c4b72);color:white}
+.eyebrow{text-transform:uppercase;letter-spacing:.15em;font-size:.75rem;color:#c8d8e9;font-weight:bold}
+.hero h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.08;max-width:760px;margin:12px 0}
+.hero p{max-width:650px;color:#e1eaf3;font-size:1.08rem}
+.search{display:flex;max-width:570px;margin-top:26px}.search input{flex:1;min-width:0;padding:14px;border:0;border-radius:9px 0 0 9px;font-size:1rem}.search button{border:0;padding:0 20px;background:var(--gold);font-weight:bold;border-radius:0 9px 9px 0;cursor:pointer}
+section{padding:48px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}.section-head h2{margin:0;font-size:1.8rem}.section-head p{margin:4px 0 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 5px 18px #15283b08}
+.card-body{padding:20px}.card h3{margin:0 0 8px;font-size:1.12rem}.card p{margin:0;color:var(--muted);font-size:.94rem}
+.category-icon{height:115px;display:grid;place-items:center;background:linear-gradient(135deg,#e8eff7,#d8e5f2);font-size:2.7rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:bold;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.article-list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.article{padding:20px;background:white;border:1px solid var(--line);border-radius:13px}
+.article h3{margin:5px 0}.article p{margin:0;color:var(--muted)}
+.notice{background:#fff8e9;border:1px solid #f0dfb9;padding:18px;border-radius:12px;color:#59451d}
+footer{background:#0c1b2b;color:#d7e0e9;padding:36px 0}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px}
+footer a{color:#d7e0e9;text-decoration:none}footer p{color:#b5c3d1;font-size:.9rem}
+.small{font-size:.82rem;color:#b5c3d1}
+button:focus,input:focus,select:focus,a:focus{outline:3px solid #e6b85c;outline-offset:2px}
+.hidden{display:none!important}
+@media(max-width:760px){.top{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr}.hero{padding:52px 0}.article-list{grid-template-columns:1fr}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.section-head{display:block}.search button{padding:0 12px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap top">
+  <a class="brand" href="#" aria-label="Global Smart Choice home">GLOBAL <span>SMART</span> CHOICE</a>
+  <nav aria-label="Main navigation">
+   <a href="#categories" data-i18n="navCategories">Categories</a><a href="#guides" data-i18n="navGuides">Guides</a><a href="#about" data-i18n="navAbout">About</a><a href="#contact" data-i18n="navContact">Contact</a>
+  </nav>
+  <div class="controls"><label for="language" class="small" data-i18n="languageLabel">Language</label>
+   <select id="language" aria-label="Choose language"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option></select>
+  </div>
+ </div>
+</header>
+<main>
+ <div class="hero"><div class="wrap">
+  <div class="eyebrow" data-i18n="eyebrow">INDEPENDENT PRODUCT DISCOVERY</div>
+  <h1 data-i18n="heroTitle">Make smarter choices. Discover useful products.</h1>
+  <p data-i18n="heroText">Explore practical shopping guides, product features and comparison ideas across technology, home, beauty, fashion and more.</p>
+  <form class="search" onsubmit="event.preventDefault();filterCards()"><input id="searchInput" type="search" placeholder="Search guides and categories…" aria-label="Search" data-i18n-placeholder="searchPlaceholder"><button type="submit" data-i18n="searchButton">Search</button></form>
+ </div></div>
+ <section id="categories"><div class="wrap">
+  <div class="section-head"><div><h2 data-i18n="categoriesTitle">Explore categories</h2><p data-i18n="categoriesText">Ideas and useful information for everyday decisions.</p></div></div>
+  <div class="grid" id="categoryGrid">
+   <article class="card searchable" data-search="technology electronics computers phones headphones"><div class="category-icon">💻</div><div class="card-body"><span class="tag">01</span><h3 data-i18n="tech">Technology</h3><p data-i18n="techText">Computers, phone accessories, audio and smart devices.</p></div></article>
+   <article class="card searchable" data-search="home kitchen appliances organization decor"><div class="category-icon">🏡</div><div class="card-body"><span class="tag">02</span><h3 data-i18n="home">Home & Kitchen</h3><p data-i18n="homeText">Kitchen tools, home organization and practical essentials.</p></div></article>
+   <article class="card searchable" data-search="beauty skincare personal care grooming"><div class="category-icon">✨</div><div class="card-body"><span class="tag">03</span><h3 data-i18n="beauty">Beauty & Personal Care</h3><p data-i18n="beautyText">Personal-care tools and product information.</p></div></article>
+   <article class="card searchable" data-search="fashion clothes shoes bags accessories"><div class="category-icon">👟</div><div class="card-body"><span class="tag">04</span><h3 data-i18n="fashion">Fashion & Accessories</h3><p data-i18n="fashionText">Clothing, bags, shoes and everyday accessories.</p></div></article>
+   <article class="card searchable" data-search="education books study office stationery"><div class="category-icon">📚</div><div class="card-body"><span class="tag">05</span><h3 data-i18n="education">Education & Office</h3><p data-i18n="educationText">Study supplies, books and workspace essentials.</p></div></article>
+   <article class="card searchable" data-search="sports outdoors travel fitness equipment"><div class="category-icon">🎒</div><div class="card-body"><span class="tag">06</span><h3 data-i18n="sports">Sports, Travel & Outdoors</h3><p data-i18n="sportsText">Useful gear and ideas for activities and travel.</p></div></article>
+  </div>
+ </div></section>
+ <section id="guides" style="background:#edf2f7"><div class="wrap">
+  <div class="section-head"><div><h2 data-i18n="guidesTitle">Shopping guides</h2><p data-i18n="guidesText">Starter topics to develop into researched, original articles.</p></div></div>
+  <div class="article-list">
+   <article class="article searchable" data-search="laptop student technology budget"><span class="tag">TECHNOLOGY</span><h3 data-i18n="guide1">How to choose a laptop for studying</h3><p data-i18n="guide1Text">Compare portability, battery life, memory and the tasks you need to do.</p></article>
+   <article class="article searchable" data-search="headphones audio technology wireless"><span class="tag">TECHNOLOGY</span><h3 data-i18n="guide2">What to consider before buying headphones</h3><p data-i18n="guide2Text">Understand comfort, sound, battery life and compatibility.</p></article>
+   <article class="article searchable" data-search="kitchen home tools"><span class="tag">HOME</span><h3 data-i18n="guide3">Practical kitchen tools for everyday use</h3><p data-i18n="guide3Text">Think about durability, storage, cleaning and real usefulness.</p></article>
+   <article class="article searchable" data-search="desk study office productivity"><span class="tag">EDUCATION</span><h3 data-i18n="guide4">Build a simple and useful study space</h3><p data-i18n="guide4Text">Explore lighting, desk organization and comfortable accessories.</p></article>
+  </div>
+ </div></section>
+ <section id="about"><div class="wrap">
+  <div class="section-head"><div><h2 data-i18n="aboutTitle">About Global Smart Choice</h2></div></div>
+  <p data-i18n="aboutText">Global Smart Choice is an independent product-discovery website. Our goal is to help readers make informed decisions through clear explanations, useful comparisons and carefully researched guides. We are not Amazon and are not affiliated with a product manufacturer unless clearly stated.</p>
+  <div class="notice"><strong data-i18n="affiliateTitle">Affiliate disclosure</strong><p data-i18n="affiliateText">This website may participate in affiliate programmes. If affiliate links are added, we may earn a commission from qualifying purchases at no additional cost to you. We will identify affiliate links clearly. No affiliate links are active on this starter website.</p></div>
+ </div></section>
+ <section id="contact" style="padding-top:0"><div class="wrap"><h2 data-i18n="contactTitle">Contact</h2><p data-i18n="contactText">For questions or feedback, add a dedicated contact email address here before publishing. Do not publish private personal information.</p></div></section>
+</main>
+<footer><div class="wrap footer-grid">
+ <div><a class="brand" href="#">GLOBAL <span>SMART</span> CHOICE</a><p data-i18n="footerText">Independent guides for more informed shopping decisions.</p><div class="small">© <span id="year"></span> Global Smart Choice</div></div>
+ <div><strong data-i18n="quickLinks">Quick links</strong><p><a href="#categories" data-i18n="navCategories">Categories</a></p><p><a href="#guides" data-i18n="navGuides">Guides</a></p><p><a href="#about" data-i18n="navAbout">About</a></p></div>
+ <div><strong data-i18n="policies">Policies</strong><p><a href="#about" data-i18n="affiliateTitle">Affiliate disclosure</a></p><p><a href="#contact" data-i18n="contactTitle">Contact</a></p><p class="small" data-i18n="policyNote">Add a privacy policy and applicable legal notices before collecting visitor data or publishing.</p></div>
+</div></footer>
+<script>
+const translations={
+en:{navCategories:"Categories",navGuides:"Guides",navAbout:"About",navContact:"Contact",languageLabel:"Language",eyebrow:"INDEPENDENT PRODUCT DISCOVERY",heroTitle:"Make smarter choices. Discover useful products.",heroText:"Explore practical shopping guides, product features and comparison ideas across technology, home, beauty, fashion and more.",searchPlaceholder:"Search guides and categories…",searchButton:"Search",categoriesTitle:"Explore categories",categoriesText:"Ideas and useful information for everyday decisions.",tech:"Technology",techText:"Computers, phone accessories, audio and smart devices.",home:"Home & Kitchen",homeText:"Kitchen tools, home organization and practical essentials.",beauty:"Beauty & Personal Care",beautyText:"Personal-care tools and product information.",fashion:"Fashion & Accessories",fashionText:"Clothing, bags, shoes and everyday accessories.",education:"Education & Office",educationText:"Study supplies, books and workspace essentials.",sports:"Sports, Travel & Outdoors",sportsText:"Useful gear and ideas for activities and travel.",guidesTitle:"Shopping guides",guidesText:"Starter topics to develop into researched, original articles.",guide1:"How to choose a laptop for studying",guide1Text:"Compare portability, battery life, memory and the tasks you need to do.",guide2:"What to consider before buying headphones",guide2Text:"Understand comfort, sound, battery life and compatibility.",guide3:"Practical kitchen tools for everyday use",guide3Text:"Think about durability, storage, cleaning and real usefulness.",guide4:"Build a simple and useful study space",guide4Text:"Explore lighting, desk organization and comfortable accessories.",aboutTitle:"About Global Smart Choice",aboutText:"Global Smart Choice is an independent product-discovery website. Our goal is to help readers make informed decisions through clear explanations, useful comparisons and carefully researched guides. We are not Amazon and are not affiliated with a product manufacturer unless clearly stated.",affiliateTitle:"Affiliate disclosure",affiliateText:"This website may participate in affiliate programmes. If affiliate links are added, we may earn a commission from qualifying purchases at no additional cost to you. We will identify affiliate links clearly. No affiliate links are active on this starter website.",contactTitle:"Contact",contactText:"For questions or feedback, add a dedicated contact email address here before publishing. Do not publish private personal information.",footerText:"Independent guides for more informed shopping decisions.",quickLinks:"Quick links",policies:"Policies",policyNote:"Add a privacy policy and applicable legal notices before collecting visitor data or publishing."},
+fr:{navCategories:"Catégories",navGuides:"Guides",navAbout:"À propos",navContact:"Contact",languageLabel:"Langue",eyebrow:"DÉCOUVERTE INDÉPENDANTE DE PRODUITS",heroTitle:"Faites de meilleurs choix. Découvrez des produits utiles.",heroText:"Explorez des guides d’achat pratiques, des caractéristiques de produits et des idées de comparaison dans les domaines de la technologie, de la maison, de la beauté, de la mode et plus encore.",searchPlaceholder:"Rechercher des guides et catégories…",searchButton:"Rechercher",categoriesTitle:"Explorer les catégories",categoriesText:"Des idées et informations utiles pour vos décisions quotidiennes.",tech:"Technologie",techText:"Ordinateurs, accessoires pour téléphones, audio et appareils connectés.",home:"Maison et cuisine",homeText:"Ustensiles de cuisine, rangement et articles pratiques.",beauty:"Beauté et soins personnels",beautyText:"Outils de soins personnels et informations sur les produits.",fashion:"Mode et accessoires",fashionText:"Vêtements, sacs, chaussures et accessoires du quotidien.",education:"Éducation et bureau",educationText:"Fournitures scolaires, livres et accessoires de travail.",sports:"Sport, voyage et plein air",sportsText:"Équipements et idées utiles pour les activités et les voyages.",guidesTitle:"Guides d’achat",guidesText:"Des sujets de départ à développer en articles originaux et documentés.",guide1:"Comment choisir un ordinateur portable pour étudier",guide1Text:"Comparez la portabilité, l’autonomie, la mémoire et les tâches à effectuer.",guide2:"Que faut-il considérer avant d’acheter un casque audio ?",guide2Text:"Comprenez le confort, le son, l’autonomie et la compatibilité.",guide3:"Des ustensiles de cuisine pratiques au quotidien",guide3Text:"Pensez à la durabilité, au rangement, au nettoyage et à l’utilité réelle.",guide4:"Créer un espace d’étude simple et pratique",guide4Text:"Découvrez l’éclairage, l’organisation du bureau et les accessoires confortables.",aboutTitle:"À propos de Global Smart Choice",aboutText:"Global Smart Choice est un site indépendant de découverte de produits. Notre objectif est d’aider les lecteurs à prendre des décisions éclairées grâce à des explications claires, des comparaisons utiles et des guides soigneusement documentés. Nous ne sommes pas Amazon et ne sommes affiliés à aucun fabricant sauf indication claire.",affiliateTitle:"Mention d’affiliation",affiliateText:"Ce site peut participer à des programmes d’affiliation. Si des liens affiliés sont ajoutés, nous pouvons recevoir une commission sur les achats admissibles, sans frais supplémentaires pour vous. Les liens affiliés seront clairement signalés. Aucun lien affilié n’est actif sur cette version initiale du site.",contactTitle:"Contact",contactText:"Pour toute question ou remarque, ajoutez une adresse e-mail de contact dédiée avant la publication. Ne publiez pas d’informations personnelles privées.",footerText:"Des guides indépendants pour des achats mieux éclairés.",quickLinks:"Liens rapides",policies:"Informations légales",policyNote:"Ajoutez une politique de confidentialité et les mentions légales applicables avant de collecter des données ou de publier."},
+es:{navCategories:"Categorías",navGuides:"Guías",navAbout:"Acerca de",navContact:"Contacto",languageLabel:"Idioma",eyebrow:"DESCUBRIMIENTO INDEPENDIENTE DE PRODUCTOS",heroTitle:"Elige mejor. Descubre productos útiles.",heroText:"Explora guías de compra prácticas, características de productos e ideas de comparación sobre tecnología, hogar, belleza, moda y mucho más.",searchPlaceholder:"Buscar guías y categorías…",searchButton:"Buscar",categoriesTitle:"Explorar categorías",categoriesText:"Ideas e información útil para las decisiones cotidianas.",tech:"Tecnología",techText:"Ordenadores, accesorios para teléfonos, audio y dispositivos inteligentes.",home:"Hogar y cocina",homeText:"Utensilios de cocina, organización del hogar y artículos prácticos.",beauty:"Belleza y cuidado personal",beautyText:"Herramientas de cuidado personal e información sobre productos.",fashion:"Moda y accesorios",fashionText:"Ropa, bolsos, zapatos y accesorios para todos los días.",education:"Educación y oficina",educationText:"Material escolar, libros y accesorios para el espacio de trabajo.",sports:"Deporte, viajes y aire libre",sportsText:"Equipamiento e ideas útiles para actividades y viajes.",guidesTitle:"Guías de compra",guidesText:"Temas iniciales para desarrollar en artículos originales y bien investigados.",guide1:"Cómo elegir un portátil para estudiar",guide1Text:"Compara la portabilidad, la batería, la memoria y las tareas que necesitas realizar.",guide2:"Qué tener en cuenta antes de comprar auriculares",guide2Text:"Conoce la comodidad, el sonido, la batería y la compatibilidad.",guide3:"Utensilios de cocina prácticos para el día a día",guide3Text:"Considera la durabilidad, el almacenamiento, la limpieza y la utilidad real.",guide4:"Cómo crear un espacio de estudio sencillo y útil",guide4Text:"Descubre opciones de iluminación, organización del escritorio y accesorios cómodos.",aboutTitle:"Acerca de Global Smart Choice",aboutText:"Global Smart Choice es un sitio independiente para descubrir productos. Nuestro objetivo es ayudar a los lectores a tomar decisiones informadas mediante explicaciones claras, comparaciones útiles y guías investigadas cuidadosamente. No somos Amazon ni estamos afiliados a ningún fabricante salvo que se indique claramente.",affiliateTitle:"Aviso de afiliación",affiliateText:"Este sitio puede participar en programas de afiliados. Si se añaden enlaces de afiliado, podemos recibir una comisión por compras que cumplan los requisitos, sin coste adicional para ti. Identificaremos claramente esos enlaces. Esta versión inicial del sitio no tiene enlaces de afiliado activos.",contactTitle:"Contacto",contactText:"Para preguntas o comentarios, añade una dirección de correo de contacto específica antes de publicar. No publiques información personal privada.",footerText:"Guías independientes para tomar decisiones de compra mejor informadas.",quickLinks:"Enlaces rápidos",policies:"Políticas",policyNote:"Añade una política de privacidad y los avisos legales correspondientes antes de recopilar datos o publicar."}
+};
+function setLanguage(lang){document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(translations[lang][k])el.textContent=translations[lang][k]});document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{const k=el.dataset.i18nPlaceholder;if(translations[lang][k])el.placeholder=translations[lang][k]});}
+document.getElementById("language").addEventListener("change",e=>setLanguage(e.target.value));
+function filterCards(){const q=document.getElementById("searchInput").value.toLowerCase().trim();document.querySelectorAll(".searchable").forEach(el=>el.classList.toggle("hidden",q&&!((el.innerText+" "+el.dataset.search).toLowerCase().includes(q))));}
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body></html>
